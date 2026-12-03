@@ -1,0 +1,18 @@
+export { DecayChamber } from './ui/DecayChamber';
+export { DecayPanel } from './ui/DecayPanel';
+export { DecayCompare } from './ui/DecayCompare';
+export { DecayLab } from './ui/DecayLab';
+export { synthesise, initialSynthesis, clampSynthesis, MASS_SCALE } from './model/synthesis';
+export type { SynthesisConfig } from './model/synthesis';
+export { scenarioPreset, scenarioNote } from './model/scenarios';
+export { families, familyOf, massCatalogue } from './model/families';
+export { solveEvent, solveArchive, canonicalSignature } from './lib/solve';
+export type { SolveArchive } from './lib/solve';
+export { mergeSwaps, mergeRecords, solutionKey } from './lib/dedupe';
+export { toggleLock, trackById } from './lib/lock';
+export { fitArc, fitTracks } from './lib/fit';
+export { missingCarrier } from './lib/mass';
+export { recordLabel, formatInterval } from './lib/view';
+export { endpointRecord } from './lib/records';
+export { buildArchive } from './lib/archive';
+export type { Archive } from './lib/archive';

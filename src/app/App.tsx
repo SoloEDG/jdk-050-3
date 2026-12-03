@@ -8,6 +8,7 @@ import { FieldPanel, initialField, simulate } from '../features/field';
 import { Chamber, DetectorPanel, initialDetector, observe, visibleHits } from '../features/imaging';
 import { EventsPanel, filterEvents, initialFilter, nearestEvent, reconstruct } from '../features/events';
 import { importTrial, makeTrial, RecordsPanel, readTrials, writeTrials } from '../features/records';
+import { DecayLab } from '../features/decay';
 import { useClock } from './useClock';
 import { Transport } from './Transport';
 
@@ -21,6 +22,7 @@ export function App() {
   const [grid, setGrid] = useState(true);
   const [reconstructed, setReconstructed] = useState(true);
   const [library, setLibrary] = useState(readTrials);
+  const [mode, setMode] = useState<'chamber' | 'decay'>('chamber');
   const clock = useClock();
 
   const particles = useMemo(() => emitParticles(experiment.source), [experiment.source]);
@@ -66,7 +68,11 @@ export function App() {
       <div className="brand"><div className="brand-icon"><Atom size={25}/></div><div><span className="edition mono">CLOUD CHAMBER / 020</span><h1>云室粒子轨迹实验台</h1></div></div>
       <div className="stage-state mono"><CircleDot size={12}/> {clock.running ? '采集中' : '已暂停'}</div>
     </header>
-    <div className="workbench">
+    <nav className="mode-switch" aria-label="实验模式">
+      <button aria-pressed={mode === 'chamber'} onClick={() => setMode('chamber')}>云室探迹</button>
+      <button aria-pressed={mode === 'decay'} onClick={() => setMode('decay')}>衰变重建</button>
+    </nav>
+    {mode === 'decay' ? <DecayLab/> : <div className="workbench">
       <aside className="controls" aria-label="实验设置">
         <div className="column-heading"><PanelLeft size={14}/> 实验设置</div>
         <SourcePanel value={experiment.source} change={value => changeExperiment('source', value)}/>
@@ -83,7 +89,7 @@ export function App() {
           save={title => updateLibrary(makeTrial(title || `实验 ${new Date().toLocaleTimeString('zh-CN')}`, experiment, clock.time, currentMarks, events.length), '实验已保存')}
           read={file => { void importTrial(file).then(trial => updateLibrary(trial, '记录已导入')).catch(error => setLibrary(current => ({ ...current, message: error.message }))); }}/>
       </aside>
-    </div>
+    </div>}
     <footer className="footer mono"><span>JDK-020 / 合成二维观测</span><span>磁感应强度 T · 长度 mm · 时间 s</span></footer>
   </main>;
 }
